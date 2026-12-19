@@ -1,0 +1,380 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0');
+
+
+html
+{
+    margin: 0;
+    padding: 0;
+}
+
+body
+{
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 29.7cm;
+    background-color: beige;
+    position: absolute;
+    top: 0;
+}
+
+.page
+{
+    display: none;
+    position: relative;
+    width: 21cm;
+    height: 29.7cm;
+    padding: 0;
+    margin: 0;
+    break-before: page;
+    background-color: white;
+}
+
+.page.current
+{
+    display: block;
+    outline: 1px dashed blue;
+}
+
+.page > div
+{
+    padding: var(--page-margin);
+}
+
+.brand
+{
+    font-family: 'Philosopher';
+    font-size: 20pt;
+    text-align: center;
+    margin-top: 5px;
+}
+
+article
+{
+    position: relative;
+    border-left: 3px solid red;
+    margin-left: 0;
+    margin-top: var(--article-margin);
+    border-radius: 0 0 0 10%;
+    padding: 0 var(--article-margin) 0.8cm var(--article-margin);
+}
+
+article > .date
+{
+    font-size: var(--article-date-fsize);
+    font-family: 'Noto Serif';
+    margin-left: -0.65cm;
+    margin-top: 0;
+}
+
+article > .date::before
+{
+    content: '»';
+    margin-right: 0.25cm;
+    color: red;
+    font-size: 2rem;
+    z-index: 100;
+}
+
+article > .place
+{
+    font-family: 'Noto Serif';
+    font-style: italic;
+    font-weight: 700;
+}
+
+.speakers
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    gap: 5px;
+    margin-block: 1rem;
+}
+
+.speakers > .speaker
+{
+    font-family: 'Noto Sans';
+    padding: 0.4cm;
+    border: 1px solid gray;
+    border-radius: 15px;
+    flex-grow: 1;
+    flex-basis: 50%;
+}
+
+.speaker > .name
+{
+    font-size: var(--speaker-name-fsize);
+    font-weight: 500;
+}
+
+.speaker > .info
+{
+    font-size: var(--speaker-info-fsize);
+    line-height: var(--speaker-info-lheight);
+}
+
+article > .title
+{
+    font-family: 'Noto Sans';
+    font-size: var(--article-title-fsize);
+    font-weight: 700;
+    text-align: center;
+}
+
+article > .subtitle
+{
+    font-family: 'Noto Sans';
+    font-size: var(--article-subtitle-fsize);
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+article > .info
+{
+    font-family: 'Noto Sans';
+    font-size: var(--article-info-fsize);
+}
+
+article > .info p
+{
+    margin-block-start: 0;
+    margin-block-end: var(--article-info-botmargin);
+    line-height: var(--article-info-lheight);
+}
+
+article > .image
+{
+    float: inline-end;
+    height: var(--article-img-isize);
+    margin-left: 5px;
+}
+
+.entete1
+{
+    height: 5.4cm;
+    position: relative;
+    text-align: center;
+}
+
+.entete1 .titre
+{
+    position: relative;
+    font-family: 'Noto Serif';
+}
+
+.entete1 .brand
+{
+    font-family: 'Philosopher';
+    font-size: 32pt;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.entete1 .titre .periode
+{
+    font-size: 20pt;
+    text-align: center;
+    font-weight: bold;
+}
+
+.entete1 .titre .name
+{
+    font-size: 48pt;
+}
+
+.edito
+{
+    font-family: 'Liberation Sans';
+}
+
+.edito > .title
+{
+    font-size: var(--edito-title-fsize);
+    font-weight: bold;
+    text-align: center;
+    margin-block-end: 12px;
+}
+
+.edito > .content
+{
+    text-align: justify;
+    font-size: var(--edito-content-fsize);
+}
+
+.edito > .content p
+{
+    margin-block-start: 0;
+    margin-block-end: var(--edito-content-botmargin);
+    line-height: var(--edito-content-lheight);
+}
+
+.adhesion
+{
+    border: 1px dashed black;
+    width: 100%;
+}
+
+.adhesion:not(body)
+{
+    display: block !important;
+}
+
+h1
+{
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+td.fld
+{
+    width: 50%;
+    padding: 5px;
+    font-size: 1.5rem;
+}
+
+td.fld::before
+{
+    content: '□';
+    font-size: 1.8rem;
+    font-weight: bold;
+    padding-right: 5px;
+}
+
+td.lbl
+{
+    font-size: 1.2rem;
+    width: 30%;
+}
+
+td.fill
+{
+    overflow-x: hidden;
+}
+
+td.lbl,
+td.fill
+{
+    padding: 5px;
+}
+
+.huma
+{
+    margin-block: 5px;
+    min-height: 50%;
+    text-align: center;
+    font-family: 'Noto Sans';
+}
+
+.huma > .title
+{
+    font-size: large;
+}
+
+.asso
+{
+    position: relative;
+    width: 85%;
+    margin-inline: auto;
+    margin-top: 15px;
+}
+
+.asso > .name
+{
+    font-family: 'Philosopher';
+    font-size: 1.6rem;
+    padding-left: 20px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-inline: auto;
+}
+
+.asso > .url
+{
+    font-family: 'Noto Sans';
+    padding-left: 20px;
+    padding-bottom: 20px;
+}
+
+.asso > .info
+{
+    font-family: 'Noto Sans';
+}
+
+.selected
+{
+    outline: 1px solid red;
+}
+
+.dial
+{
+    display: none;
+    position: absolute;
+    border: none;
+    border-radius: 5px;
+    background-color: lightgray;
+    width: 15rem;
+    left: 22cm;
+    top: 0;
+    margin: 0;
+    padding: 1rem;
+}
+
+#buttons
+{
+    position: absolute;
+    top: 2px;
+    left: 30cm;
+}
+
+label
+{
+    font-family: "Noto Sans";
+    font-size: 9pt;
+    margin-right: 5px;
+    width: max-content;
+}
+
+.attr
+{
+    position: relative;
+}
+
+.attr button
+{
+    position: relative;
+    float: inline-end;
+}
+
+@media print
+{
+    html
+    {
+        width: 21cm;
+        height: 29.7cm;
+    }
+
+    .page
+    {
+        outline: none;
+        display: block;
+    }
+
+    .selected
+    {
+        outline: 0;
+    }
+
+    body
+    {
+        width: 21cm;
+    }
+
+    .dial
+    {
+        display: none;
+    }
+}

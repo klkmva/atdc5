@@ -1,0 +1,1 @@
+npx @tailwindcss/cli -i "resources/css/app-styles.css" -o "public/css/app-styles.css" -w

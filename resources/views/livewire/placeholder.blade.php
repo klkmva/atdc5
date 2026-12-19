@@ -1,0 +1,3 @@
+@blaze
+
+<div>placeholder</div>

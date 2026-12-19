@@ -1,0 +1,41 @@
+{
+  "resources/css/app-styles.css": {
+    "file": "assets/app-styles-8fFa4jSS.css",
+    "src": "resources/css/app-styles.css",
+    "isEntry": true,
+    "name": "app-styles",
+    "names": [
+      "app-styles.css"
+    ]
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-8J4DRbpo.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/css/filament/admin/theme.css": {
+    "file": "assets/theme-DaaKNo-P.css",
+    "src": "resources/css/filament/admin/theme.css",
+    "isEntry": true,
+    "name": "theme",
+    "names": [
+      "theme.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-CHvMNxvr.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/copy_notify.js": {
+    "file": "assets/copy_notify-DH5aQzL5.js",
+    "name": "copy_notify",
+    "src": "resources/js/copy_notify.js",
+    "isEntry": true
+  }
+}

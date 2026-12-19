@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<body>
+    <script src="https://apis.google.com/js/api.js"></script>
+    <script>
+        var videos = new Map();
+        /**
+         * Sample JavaScript code for youtube.search.list
+         * See instructions for running APIs Explorer code samples locally:
+         * https://developers.google.com/explorer-help/code-samples#javascript
+         */
+
+        function authenticate() {
+            return gapi.auth2.getAuthInstance()
+                .signIn({ scope: "https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtubepartner" })
+                .then(function () { console.log("Sign-in successful"); },
+                    function (err) { console.error("Error signing in", err); });
+        }
+        function loadClient() {
+            gapi.client.setApiKey("AIzaSyARzKKAadQaZ7s-4wmib8XE3BBlEaIAlpY");
+            return gapi.client.load("https://youtube.googleapis.com/$discovery/rest?version=v3")
+                .then(function () { console.log("GAPI client loaded for API"); document.getElementById('auth').style="display:none"; document.getElementById('exec').style = "display:inline"; },
+                    function (err) { console.error("Error loading GAPI client for API", err); });
+        }
+        // Make sure the client is loaded and sign-in is complete before calling this method.
+        function execute(page) {
+            return gapi.client.youtube.search.list({
+                "part": [
+                    "id"
+                ],
+                "channelId": "UCPr_vDaKlT1hbtCYQoibfTw",
+                "maxResults": 50,
+                "order": "date",
+                "pageToken": page,
+                "fields": "nextPageToken,items(id(videoId))"
+            }).then(function (response) {
+                // Handle the results here (response.result has the parsed body).
+                const result = response.result;
+                Object.values(result.items).forEach((v) => {
+                    if (v.id.videoId !== undefined) videos.set(v.id.videoId, {"date": '', "title": ''})
+                });
+                if ('nextPageToken' in result) {
+                    execute(result.nextPageToken);
+                }
+                else {
+                    for (const [k, v] of videos) {
+                        extract(k);
+                    }
+                    console.log(videos);
+                    return fetch("/yt");
+                }
+            }, function (err) { console.error("Execute error", err); })
+            .then(function (response) {
+                if (response.ok) {
+                    response.json().then(function (lst) {
+                        var message = '';
+                        var maj = [];
+                        var evs = new Map();
+                        for (let ev of lst) {
+                            evs.set(ev.date, ev);
+                        }
+                        console.log(evs);
+                        for (let i=0; i<videos.size; i++) {
+                            console.log('entries', videos.entries(), typeof videos.entries());
+                            console.log('keys', videos.keys(), typeof videos.keys());
+                            console.log('values', videos.values(), typeof videos.values());
+                            // if (evs.has(v.date)) {
+                            //     let ev = evs.get(v.date);
+                            //     console.log(ev.youtube_id, '/', k);
+                            //     if (ev.youtube_id == k) {
+                            //         message = `<p style="color:green !important">${ev.title} (${ev.date}) : à jour</p>`;
+                            //     }
+                            //     else {
+                            //         message = `<p style="color:orange !important">${ev.title} (${ev.date}) : mise à jour -> ${k}`;
+                            //         maj.push({'id': ev.id, 'youtube_id': k});
+                            //     }
+                            // }
+                            // document.getElementById('result').innerHTML += message;
+                        }
+                    })
+                }
+            });
+        }
+        function extract(key) {
+            return gapi.client.youtube.videos.list({
+                "part": [
+                    "id,recordingDetails,snippet"
+                ],
+                "id": [
+                    key
+                ],
+                "fields": "items(id,recordingDetails(recordingDate),snippet(title))"
+            }).then(function (response) {
+                const vid = response.result.items[0];
+                if ('recordingDetails' in vid && 'recordingDate' in vid.recordingDetails)
+                    videos.get(vid.id).date = vid.recordingDetails.recordingDate.substring(0, 10);
+                if ('snippet' in vid && 'title' in vid.snippet)
+                    videos.get(vid.id).title = vid.snippet.title;
+            })
+        }
+        gapi.load("client:auth2", function () {
+            gapi.auth2.init({ client_id: "897698902050-3v3qn6c0c3f3f6ddom19hhkur2qes7kk.apps.googleusercontent.com" });
+        });
+    </script>
+    <button id="auth" onclick="authenticate().then(loadClient)">Autorisation</button>
+    <button id="exec" onclick="execute('')" style="display:none">Exécuter</button>
+    <div id="result"></div>
+</body>
+</html>
