@@ -5,6 +5,7 @@ yarn-error.log
 
 # Laravel 4 specific
 bootstrap/compiled.php
+bootstrap/cache/**
 app/storage/
 
 # Laravel 5 & Lumen specific
@@ -29,3 +30,5 @@ Homestead.json
 .env.production
 .phpactor.json
 auth.json
+
+*.cmd

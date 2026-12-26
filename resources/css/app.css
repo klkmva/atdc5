@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import '../../vendor/livewire/flux/dist/flux.css';
+@import '../../vendor/filament/support/resources/css/index.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../resources/views/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer components {
+    .fi-select-input-value-ctn
+    {
+        overflow-x: hidden !important;
+        text-wrap: nowrap !important;
+    }
+    .fi-select-input-value-ctn .fi-select-input-value-label
+    {
+        overflow-x: hidden !important;
+        text-wrap: nowrap !important;
+    }
+}
+
